@@ -206,7 +206,21 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+
+
+#include <stdio.h> float celsiusToFahrenheit(float celsius) { return (celsius * 9.0 / 5.0) + 32.0; } float fahrenheitToCelsius(float fahrenheit) { return (fahrenheit - 32.0) * 5.0 / 9.0; }
+
+int main() { float celsius, fahrenheit; printf("Enter temperature in Celsius: "); scanf("%f", &celsius); float tempF = celsiusToFahrenheit(celsius); printf("%.2f Celsius = %.2f Fahrenheit\n", celsius, tempF); printf("Enter temperature in Fahrenheit: "); scanf("%f", &fahrenheit); float tempC = fahrenheitToCelsius(fahrenheit); printf("%.2f Fahrenheit = %.2f Celsius\n", fahrenheit, tempC);
+
+  return 0;
+}
+
 # Output:
+
+
+<img width="535" height="210" alt="image" src="https://github.com/user-attachments/assets/7d618793-51de-4830-8bab-3b93078c6db5" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -255,54 +269,6 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 # Program:
 
-#include <stdio.h> float celsiusToFahrenheit(float celsius) { return (celsius * 9.0 / 5.0) + 32.0; } float fahrenheitToCelsius(float fahrenheit) { return (fahrenheit - 32.0) * 5.0 / 9.0; }
-
-int main() { float celsius, fahrenheit; printf("Enter temperature in Celsius: "); scanf("%f", &celsius); float tempF = celsiusToFahrenheit(celsius); printf("%.2f Celsius = %.2f Fahrenheit\n", celsius, tempF); printf("Enter temperature in Fahrenheit: "); scanf("%f", &fahrenheit); float tempC = fahrenheitToCelsius(fahrenheit); printf("%.2f Fahrenheit = %.2f Celsius\n", fahrenheit, tempC);
-
-  return 0;
-}
-
-# Output:
-
-
-
-<img width="535" height="210" alt="image" src="https://github.com/user-attachments/assets/7d618793-51de-4830-8bab-3b93078c6db5" />
-
-
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M4
-# IAPR-4- Module 4 - FoC
-# Ex.No:20
-  Build a C program to convert a string such that the first and last characters, as well as the characters before and after each space, are converted to uppercase. Implement this using a user-defined parameterized function without return.
-# Date : 
-# Aim:
-To build a C program to convert a string as described above, using a user-defined parameterized function without return convertFirstCLastC(char str[]).
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>.  
-### Step 3: 
-  Declare a user-defined void function `convertFirstCLastC(char str[])` that takes the string as a parameter.
-### Step 4: 
- Inside `convertFirstCLastC(char str[])` function:
- - Find the length of the string `len`.  
- - Convert the first character `str[0]` to uppercase.  
- - Loop through the string from index `1` to `len-2`:  
-   - If a character is a space, capitalize the character before and after it.  
- - Convert the last character `str[len-1]` to uppercase.
-### Step 5: 
- In `main()` function:
- - Declare a string `str[100]`.  
- - Read the input string from the user.  
- - Call the function `convertFirstCLastC(char str[])`.  
- - Print the modified string.
-### Step 6: 
- Stop
-# Program:
 
 #include <stdio.h> void spiralPrint(int mat[4][4], int row, int col) { int i, startRow = 0, startCol = 0;
 
@@ -344,10 +310,68 @@ return 0;
 }
 
 
-
 # Output:
 
 <img width="353" height="555" alt="image" src="https://github.com/user-attachments/assets/b8bfa6ac-1787-4f49-b946-6e9e54fd1084" />
+
+
+
+
+# Result: 
+Thus, the program was implemented and executed successfully, and the required output was obtained.
+
+
+# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M4
+# IAPR-4- Module 4 - FoC
+# Ex.No:20
+  Build a C program to convert a string such that the first and last characters, as well as the characters before and after each space, are converted to uppercase. Implement this using a user-defined parameterized function without return.
+# Date : 
+# Aim:
+To build a C program to convert a string as described above, using a user-defined parameterized function without return convertFirstCLastC(char str[]).
+# Algorithm:
+### Step 1:
+  Start
+### Step 2: 
+  Include the standard input-output library: #include<stdio.h>.  
+### Step 3: 
+  Declare a user-defined void function `convertFirstCLastC(char str[])` that takes the string as a parameter.
+### Step 4: 
+ Inside `convertFirstCLastC(char str[])` function:
+ - Find the length of the string `len`.  
+ - Convert the first character `str[0]` to uppercase.  
+ - Loop through the string from index `1` to `len-2`:  
+   - If a character is a space, capitalize the character before and after it.  
+ - Convert the last character `str[len-1]` to uppercase.
+### Step 5: 
+ In `main()` function:
+ - Declare a string `str[100]`.  
+ - Read the input string from the user.  
+ - Call the function `convertFirstCLastC(char str[])`.  
+ - Print the modified string.
+### Step 6: 
+ Stop
+# Program:
+
+#include <stdio.h> #include <ctype.h> #include <string.h> void convertString(char str[]) { int len = strlen(str); if(len > 0) str[0] = toupper(str[0]); if(len > 1) str[len - 1] = toupper(str[len - 1]); for(int i = 1; i < len - 1; i++) { if(str[i] == ' ') { if(i - 1 >= 0) str[i - 1] = toupper(str[i - 1]); if(i + 1 < len) str[i + 1] = toupper(str[i + 1]); } } }
+
+int main() { char str[100];
+
+printf("Enter a string: ");
+fgets(str, sizeof(str), stdin);
+str[strcspn(str, "\n")] = '\0'; 
+
+convertString(str);
+
+printf("Converted string: %s\n", str);
+
+return 0;
+}
+
+
+
+# Output:
+
+<img width="470" height="56" alt="image" src="https://github.com/user-attachments/assets/4f88208a-e96c-461f-b91e-15aba11e01c1" />
 
 
 
