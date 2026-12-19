@@ -41,7 +41,55 @@
 ### Step 14: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+int main() { int day, month, year; int isValid = 1;
+
+printf("Enter a date (DD/MM/YYYY): ");
+scanf("%d/%d/%d", &day, &month, &year);
+if(month < 1 || month > 12)
+    isValid = 0;
+else
+{
+    switch(month)
+    {
+        case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+            if(day < 1 || day > 31)
+                isValid = 0;
+            break;
+        case 4: case 6: case 9: case 11:
+            if(day < 1 || day > 30)
+                isValid = 0;
+            break;
+        case 2:
+            if((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0))
+            {
+                if(day < 1 || day > 29)
+                    isValid = 0;
+            }
+            else
+            {
+                if(day < 1 || day > 28)
+                    isValid = 0;
+            }
+            break;
+                }
+}
+if(year <= 0)
+    isValid = 0;
+if(isValid)
+    printf("The date %02d/%02d/%04d is valid.\n", day, month, year);
+else
+    printf("The date %02d/%02d/%04d is invalid.\n", day, month, year);
+
+return 0;
+}
+
 # Output:
+
+<img width="490" height="152" alt="image" src="https://github.com/user-attachments/assets/c4297a70-7be5-4ded-8dee-58765f4447ac" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +137,28 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+
+#include <stdio.h> int max(int a, int b) { return (a > b) ? a : b; } int min(int a, int b) { return (a < b) ? a : b; }
+
+int main() { int num1, num2;
+
+printf("Enter two numbers: ");
+scanf("%d %d", &num1, &num2);
+
+int maximum = max(num1, num2);
+int minimum = min(num1, num2);
+
+printf("Maximum value: %d\n", maximum);
+printf("Minimum value: %d\n", minimum);
+
+return 0;
+}
+
 # Output:
+
+<img width="343" height="210" alt="image" src="https://github.com/user-attachments/assets/d4319057-44ac-42ce-b37f-471c2bb3a2e3" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +254,21 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+
+#include <stdio.h> float celsiusToFahrenheit(float celsius) { return (celsius * 9.0 / 5.0) + 32.0; } float fahrenheitToCelsius(float fahrenheit) { return (fahrenheit - 32.0) * 5.0 / 9.0; }
+
+int main() { float celsius, fahrenheit; printf("Enter temperature in Celsius: "); scanf("%f", &celsius); float tempF = celsiusToFahrenheit(celsius); printf("%.2f Celsius = %.2f Fahrenheit\n", celsius, tempF); printf("Enter temperature in Fahrenheit: "); scanf("%f", &fahrenheit); float tempC = fahrenheitToCelsius(fahrenheit); printf("%.2f Fahrenheit = %.2f Celsius\n", fahrenheit, tempC);
+
+  return 0;
+}
+
 # Output:
+
+
+
+<img width="535" height="210" alt="image" src="https://github.com/user-attachments/assets/7d618793-51de-4830-8bab-3b93078c6db5" />
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +303,54 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+
+#include <stdio.h> void spiralPrint(int mat[4][4], int row, int col) { int i, startRow = 0, startCol = 0;
+
+while (startRow < row && startCol < col)
+{
+    for(i = startCol; i < col; i++)
+        printf("%d ", mat[startRow][i]);
+    startRow++;
+    for(i = startRow; i < row; i++)
+        printf("%d ", mat[i][col - 1]);
+    col--;
+    if(startRow < row)
+    {
+        for(i = col - 1; i >= startCol; i--)
+            printf("%d ", mat[row - 1][i]);
+        row--;
+    }
+    if(startCol < col)
+    {
+        for(i = row - 1; i >= startRow; i--)
+            printf("%d ", mat[i][startCol]);
+        startCol++;
+    }
+}
+printf("\n");
+}
+
+int main() { int mat[4][4]; int i, j;
+
+printf("Enter elements of 4x4 matrix:\n");
+for(i = 0; i < 4; i++)
+    for(j = 0; j < 4; j++)
+        scanf("%d", &mat[i][j]);
+
+printf("Spiral order of the matrix:\n");
+spiralPrint(mat, 4, 4);
+
+return 0;
+}
+
+
+
 # Output:
+
+<img width="353" height="555" alt="image" src="https://github.com/user-attachments/assets/b8bfa6ac-1787-4f49-b946-6e9e54fd1084" />
+
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
